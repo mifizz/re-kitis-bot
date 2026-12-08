@@ -2,8 +2,12 @@ bot:
   token: your_telegram_bot_token_here
   admin_id: your_telegram_id_here
 api:
-  base_uri: https://api.shkitis.ru/v1
-  updates_uri: ws://api.shkitis.ru/v1/updates
+  # Версия API: v1 — старый сайт, v2 — новая разметка сайта.
+  version: v2
+  # Адрес API без версии: она добавляется из api.version.
+  base_uri: https://api.shkitis.ru
+  # Необязательно; по умолчанию ws(s)://<base_uri>/<version>/updates
+  # updates_uri: wss://api.shkitis.ru/v2/updates
   force: true
 database:
   host: 127.0.0.1

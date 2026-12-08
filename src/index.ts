@@ -99,11 +99,12 @@ bot.callbackQuery(/^schedule:get:type:(\w*):(\d*)/, async (c) => {
   }
   await handleScheduleType(c, db, source_type, parseInt(page ?? "0"))
 })
-bot.callbackQuery(/^schedule:get:id:(\d+)$/, async (c) => {
+bot.callbackQuery(/^schedule:get:id:(\d+)(?::(\d+))?$/, async (c) => {
   await db.checkUser(c)
   await c.answerCallbackQuery()
   const source_id = parseInt(c.match[1] ?? "0")
-  await handleScheduleID(c, source_id)
+  const week = parseInt(c.match[2] ?? "0")
+  await handleScheduleID(c, source_id, week)
 })
 
 /// SETTINGS

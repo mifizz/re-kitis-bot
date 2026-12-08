@@ -46,6 +46,26 @@ export function buildSourceKeyboard(sources_full: APIResponseSourcesByTypeExtend
   return kb
 }
 
+export function buildScheduleWeekKeyboard(source_id: number, week: number, weeks: number) {
+  const kb = new InlineKeyboard()
+  if (weeks > 1) {
+    if (week > 0)
+      kb.text(TEXT.button.arrow_back, `schedule:get:id:${source_id}:${week - 1}`)
+    else
+      kb.text(TEXT.button.stop, "noop:stop")
+
+    kb.text(`${week + 1}/${weeks}`, "noop:page")
+
+    if (week < weeks - 1)
+      kb.text(TEXT.button.arrow_forward, `schedule:get:id:${source_id}:${week + 1}`)
+    else
+      kb.text(TEXT.button.stop, "noop:stop")
+    kb.row()
+  }
+  kb.text("🔄 Обновить", `schedule:get:id:${source_id}:${week}`)
+  return kb
+}
+
 export function buildFavouritesEditKeyboard(sources_full: APIResponseSourcesByTypeExtended, fav_sources: FavouriteSource[], source_type: string, page: number = 0) {
   const sources = Object.entries(sources_full).filter(([, d]) => d.status == "active")
   const kb = new InlineKeyboard()
