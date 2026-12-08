@@ -93,10 +93,9 @@ export async function getScheduleMessage(source_id: number, week: number = 0): P
       ? schedule.source_type as SourceType
       : "group"
 
-    let msg = `Расписание ${SOURCE_TYPE_GEN[source_type]} <b>${escapeHtml(schedule.source)}</b>\n${SEP}\n`
-    msg += `\n<b>${current.period_start} - ${current.period_end}</b>`
+    let msg = `Расписание ${SOURCE_TYPE_GEN[source_type]} <b>${escapeHtml(schedule.source)}</b>\n<i>${current.period_start} - ${current.period_end}</i>`
     if (schedule.weeks.length > 1) msg += ` · неделя ${current.number} из ${schedule.weeks.length}`
-    msg += "\n"
+    msg += `\n${SEP}\n`
 
     // fill days if any of days has lessons
     if (current.days.find((d) => d.lessons.length > 0)) {
